@@ -1,4 +1,4 @@
-﻿name: Build StorySaver premium dylib
+name: Build StorySaver premium dylib
 
 on:
   workflow_dispatch:
@@ -11,6 +11,9 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
+
+      - name: Install ldid
+        run: brew install ldid
       - name: Build libstorypremium.dylib (arm64)
         working-directory: build
         run: |
