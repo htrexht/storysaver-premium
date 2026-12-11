@@ -27,6 +27,7 @@
 static int g_entPatched = 0, g_infoPatched = 0, g_custPatched = 0, g_calls = 0;
 static int g_mode = 0;
 static id g_activeEntitlementInfo = nil;
+static Class RCEntitlementInfoCls = Nil;
 
 // ---------- candidate entitlement identifiers ----------
 static NSArray *SPEntitlementIDs(void) {
@@ -121,7 +122,7 @@ static id sp_cust_entitlements(id self, SEL _cmd) {
 static Class sp_findClassBySuffix(const char *suffix) {
     int count = objc_getClassList(NULL, 0);
     if (count <= 0) return Nil;
-    Class *classes = malloc(sizeof(Class) * count);
+    Class *classes = (Class *)malloc(sizeof(Class) * count);
     if (!classes) return Nil;
     count = objc_getClassList(classes, count);
     Class exact = Nil, suffixed = Nil;
