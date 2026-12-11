@@ -1,0 +1,29 @@
+name: Build StorySaver premium dylib
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -switch /Applications/Xcode_15.app/Contents/Developer
+
+      - name: Build libstorypremium.dylib (arm64)
+        working-directory: build
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: libstorypremium-dylib
+          path: build/libstorypremium.dylib
+          retention-days: 7
